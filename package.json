@@ -2,7 +2,7 @@
     "name": "fonte",
     "description": "O tema do site da Rede para o Decrescimento",
     "demo": "https://source.ghost.io",
-    "version": "301126",
+    "version": "0.1.0",
     "engines": {
         "ghost": ">=5.0.0",
         "node": ">=22.12.0"
