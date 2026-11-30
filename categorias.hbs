@@ -1,0 +1,42 @@
+{{!< default}}
+
+<main>
+    <header class="gh-canvas">
+        <h1 class="gh-article-title gh-article-header">Categorias</h1>
+    </header>
+
+    <section class="gh-canvas gh-container is-grid">
+        <ul class="tag-list gh-feed">
+            {{#get "tags" include="count.posts" limit="100" order="name asc"}}
+                {{#foreach tags}}
+                    <li class="gh-card">
+                        <div class="gh-card-link">
+                            {{#if feature_image}}
+                                <figure class="gh-card-image" style="border-color: {{accent_color}}">
+                                    <img
+                                        srcset="{{img_url feature_image size="xs" format="webp"}} 160w,
+                                                {{img_url feature_image size="s" format="webp"}} 320w,
+                                                {{img_url feature_image size="m" format="webp"}} 600w,
+                                                {{img_url feature_image size="l" format="webp"}} 960w,
+                                                {{img_url feature_image size="xl" format="webp"}} 1200w,
+                                                {{img_url feature_image size="xxl" format="webp"}} 2000w"
+                                        sizes="auto, (max-width: 1199px) 100vw, 980px"
+                                        src="{{img_url feature_image size="m"}}"
+                                        alt="{{name}}"
+                                        loading="lazy"
+                                    />
+                                </figure>
+                            {{/if}}
+                            <div class="gh-card-wrapper">
+                                <h3 class="gh-card-title is-title"><a class="gh-card-title-link" href="{{url}}">{{name}}</a></h3>
+                                <footer class="gh-card-meta">
+                                    {{count.posts}} artigo{{#match count.posts "!=" 1}}s{{/match}}
+                                </footer>
+                            </div>
+                        </div>
+                    </li>
+                {{/foreach}}
+            {{/get}}
+        </ul>
+    </section>
+</main>
