@@ -15,5 +15,5 @@ collections:
       - agenda
 
 taxonomies:
-  tag: /topico/{slug}/
+  tag: /tema/{slug}/
   author: /autor/{slug}/
