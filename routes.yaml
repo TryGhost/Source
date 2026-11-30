@@ -1,5 +1,5 @@
 routes:
-  /categorias/: categorias
+  /temas/: temas
   /artigos/:
     controller: channel
     filter: tag:-hash-agenda
