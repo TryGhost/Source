@@ -3454,3 +3454,7 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
 .gh-button-share:hover {
     border-color: rgba(0, 0, 0, 0.5);
 }
+
+.tag-list .gh-card-image, .gh-archive .gh-article-image {
+    border-bottom: 5px solid;
+}
