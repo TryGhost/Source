@@ -6,6 +6,7 @@
 {{#match @custom.header_style "Magazine"}}
     {{> "components/featured" showFeatured=@custom.show_featured_posts limit=4}}
 {{else match @custom.header_style "Landing"}}
+    {{> "components/featured" showFeatured=@custom.show_featured_posts limit=4}}
     {{> "components/agenda-home" showAgenda=@custom.show_agenda}}
 {{/match}}
 
