@@ -1,0 +1,19 @@
+routes:
+  /categorias/: categorias
+  /artigos/:
+    controller: channel
+    filter: tag:-hash-agenda
+
+collections:
+  /:
+    permalink: /{slug}/
+    filter: tag:-hash-agenda
+  /agenda/:
+    permalink: /agenda/{slug}/
+    filter: tag:hash-agenda
+    template:
+      - agenda
+
+taxonomies:
+  tag: /topico/{slug}/
+  author: /autor/{slug}/
