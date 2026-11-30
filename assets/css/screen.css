@@ -2576,6 +2576,12 @@ figcaption a {
     margin-top: 48px;
 }
 
+.gh-archive-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 .gh-archive-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
