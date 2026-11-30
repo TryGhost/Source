@@ -11,7 +11,15 @@
         
         {{#if showTitle}}
             <h2 class="gh-container-title">
-                {{#unless title}}{{t "Latest"}}{{else}}{{title}}{{/unless}}
+                {{#unless title}}
+                    {{#match feed "agenda"}}
+                        {{t "Agenda"}}
+                    {{else}}
+                        {{t "Latest"}}
+                    {{/match}}
+                {{else}}
+                    {{title}}
+                {{/unless}}
             </h2>
         {{/if}}
 
@@ -47,30 +55,32 @@
                             {{/get}}
                         {{/match}}
                     {{else}}
-                        {{#get "posts" include="authors" limit=@config.posts_per_page}}
-                            {{#foreach posts}}
-                                {{> "post-card" lazyLoad=true}}
-                            {{/foreach}}
-                        {{/get}}
+                        {{#if @custom.show_featured_posts}}
+                            {{#get "posts" include="authors" filter="featured:false+tag:-hash-agenda" limit=@config.posts_per_page}}
+                                {{#foreach posts}}
+                                    {{> "post-card" lazyLoad=true}}
+                                {{/foreach}}
+                            {{/get}}
+                        {{else}}
+                            {{#get "posts" include="authors" filter="tag:-hash-agenda" limit=@config.posts_per_page}}
+                                {{#foreach posts}}
+                                    {{> "post-card" lazyLoad=true}}
+                                {{/foreach}}
+                            {{/get}}
+                        {{/if}}
                     {{/match}}
-                {{/match}}
-
                 {{!-- All posts --}}
-                {{#match feed "index"}}
-                    {{#match pagination.page 2}}
-                        {{#get "posts" include="authors" limit=@config.posts_per_page as |recent|}}
-                            {{#foreach recent}}
-                                {{> "post-card"}}
-                            {{/foreach}}
-                        {{/get}}
-                    {{/match}}
+                {{else match feed "index"}}
                     {{#foreach posts}}
                         {{> "post-card" lazyLoad=true}}
                     {{/foreach}}
-                {{/match}}
-
+                {{!-- Agenda items --}}
+                {{else match feed "agenda"}}
+                    {{#foreach posts}}
+                        {{> "post-card" lazyLoad=true}}
+                    {{/foreach}}
                 {{!-- Tag and author pages --}}
-                {{#match feed "archive"}}
+                {{else match feed "archive"}}
                     {{#foreach posts}}
                         {{> "post-card" lazyLoad=true}}
                     {{/foreach}}
@@ -78,10 +88,18 @@
 
             </div>
 
-            {{#match pagination.pages ">" 1}}
-                <div class="gh-more is-title">
-                    <a href="{{@site.url}}/page/2/">{{t "See all"}} {{> "icons/arrow"}}</a>
-                </div>
+            {{#match feed "home"}}
+                {{#match pagination.pages ">" 1}}
+                    <div class="gh-more is-title">
+                        <a href="{{@site.url}}/artigos/">{{t "See all"}} {{> "icons/arrow"}}</a>
+                    </div>
+                {{/match}}
+            {{else match feed "agenda"}}
+                {{#match pagination.pages ">" 1}}
+                    <div class="gh-more is-title">
+                        <a href="{{@site.url}}/agenda/">{{t "See all"}} {{> "icons/arrow"}}</a>
+                    </div>
+                {{/match}}
             {{/match}}
         </main>
 

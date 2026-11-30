@@ -3451,6 +3451,11 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
     white-space: nowrap;
 }
 
+.tag-list.gh-feed {
+    list-style: none;
+    padding-left: 0px;
+}
+
 .gh-button-share:hover {
     border-color: rgba(0, 0, 0, 0.5);
 }

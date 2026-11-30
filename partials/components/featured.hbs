@@ -1,14 +1,27 @@
 {{#if showFeatured}}
-    {{#get "posts" filter="featured:true" include="authors" limit=limit as |featured|}}
-        <section class="gh-featured gh-outer">
-            <div class="gh-featured-inner gh-inner">
-                <h2 class="gh-featured-title">{{t "Featured"}}</h2>
-                <div class="gh-featured-feed">
-                    {{#foreach featured}}
-                        {{> "post-card" imageSizes="80px"}}
-                    {{/foreach}}
+    {{#get "posts" filter="featured:true+tag:-hash-agenda" include="authors" limit=limit as |featured|}}
+        {{#match @custom.header_style "Landing"}}
+            <section class="gh-container gh-featured gh-outer is-{{#match postFeedStyle "List"}}list{{else}}grid{{/match}}{{#unless @custom.show_images_in_feed}} no-image{{/unless}}">
+                <div class="gh-container-inner gh-inner">
+                    <h2 class="gh-container-title gh-featured-title">{{t "Featured"}}</h2>
+                    <div class="gh-main gh-feed">
+                        {{#foreach featured}}
+                            {{> "post-card" lazyLoad=true}}
+                        {{/foreach}}
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        {{else}}
+            <section class="gh-featured gh-outer">
+                <div class="gh-featured-inner gh-inner">
+                    <h2 class="gh-featured-title">{{t "Featured"}}</h2>
+                    <div class="gh-featured-feed">
+                        {{#foreach featured}}
+                            {{> "post-card" imageSizes="80px"}}
+                        {{/foreach}}
+                    </div>
+                </div>
+            </section>
+        {{/match}}
     {{/get}}
 {{/if}}
