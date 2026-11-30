@@ -3458,3 +3458,13 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
 .tag-list .gh-card-image, .gh-archive .gh-article-image {
     border-bottom: 5px solid;
 }
+
+.gh-container-inner .gh-featured-title {
+    font-weight: 900;
+    border-bottom: 1px solid var(--ghost-accent-color);
+    color: var(--ghost-accent-color);
+}
+
+.agenda-home-feed .gh-card {
+    max-width: 320px;
+}

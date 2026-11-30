@@ -1,0 +1,21 @@
+{{#if showAgenda}}
+    {{#match @custom.header_style "Landing"}}
+        {{#get "posts" filter="featured:true+tag:hash-agenda" include="authors" limit="100" as |evento|}}
+            {{#match posts.length ">" 0}}
+                <section class="gh-container gh-featured gh-outer is-{{#match postFeedStyle "List"}}list{{else}}grid{{/match}}{{#unless @custom.show_images_in_feed}} no-image{{/unless}}">
+                    <div class="gh-container-inner gh-inner">
+                        <h2 class="gh-container-title gh-featured-title">{{t "Upcoming events"}}</h2>
+                        <div class="gh-main gh-feed agenda-home-feed">
+                            {{#foreach evento}}
+                                {{> "post-card" lazyLoad=true}}
+                            {{/foreach}}
+                        </div>
+                        <div class="gh-more is-title" style="display: block;">
+                            <a href="{{@site.url}}/agenda/">{{t "See agenda"}} {{> "icons/arrow"}}</a>
+                        </div>
+                    </div>
+                </section>
+            {{/match}}
+        {{/get}}
+    {{/match}}
+{{/if}}
