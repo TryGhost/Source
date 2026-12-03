@@ -2806,6 +2806,7 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
 /* 21.1 Footer styles */
 
 .gh-footer.has-accent-color {
+    padding-top: clamp(64px, 8vw, 100px);
     background-color: var(--ghost-accent-color);
 }
 
@@ -2825,7 +2826,7 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     column-gap: 32px;
-    margin-bottom: 120px;
+    margin-bottom: clamp(48px, 10vw, 120px);
     padding-block: 28px;
     font-weight: 550;
     border-block: 1px solid var(--color-border);
@@ -2869,7 +2870,7 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 120px;
+    margin-bottom: clamp(48px, 10vw, 120px);
     text-align: center;
 }
 
@@ -2901,12 +2902,21 @@ body[class^="gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-head
     }
 }
 
+@media (max-width: 767px) {
+    .gh-footer-bar {
+        border-bottom: 0;
+    }
+}
+
 /* 21.4. Social links */
 
 .gh-social-links {
     display: flex;
     justify-content: center;
     gap: 20px;
+}
+
+.gh-social-links:has(> a) {
     margin-bottom: 32px;
 }
 
