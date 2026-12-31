@@ -46,6 +46,11 @@
                                 {{/foreach}}
                             {{/get}}
                         {{/match}}
+                    {{else match pagination.page 1}}
+                        {{!-- Keep the authors-only card markup when using the collection's posts. --}}
+                        {{#foreach posts}}
+                            {{> "post-card" lazyLoad=true primary_tag=false tags=false}}
+                        {{/foreach}}
                     {{else}}
                         {{#get "posts" include="authors" limit=@config.posts_per_page}}
                             {{#foreach posts}}
