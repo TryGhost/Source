@@ -17,7 +17,6 @@ const fs = require('fs');
 // postcss plugins
 const autoprefixer = require('autoprefixer');
 const cssnano = require('cssnano');
-const easyimport = require('postcss-easy-import');
 
 const REPO = 'TryGhost/Source';
 const REPO_READONLY = 'TryGhost/Source';
@@ -48,7 +47,6 @@ function css(done) {
     pump([
         src('assets/css/screen.css', {sourcemaps: true}),
         postcss([
-            easyimport,
             autoprefixer(),
             cssnano()
         ]),
